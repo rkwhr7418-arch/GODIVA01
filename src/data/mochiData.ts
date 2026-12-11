@@ -105,7 +105,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '당일 새벽 공수한 산지 직송 생딸기',
     stockStatus: '품절임박',
     storageGuide: '구매 당일 즉시 섭취 권장 (냉장 보관 시 24시간 이내)',
-    ingredients: ['국내산 설향 생딸기', '벨기에 72% 다크초콜릿', '국내산 찹쌀', '코코아 파우더'],
+    ingredients: ['생딸기', '다크 초콜릿', '찹쌀', '코코아 파우더'],
   },
   {
     id: 'fruit-matcha-strawberry',
@@ -124,7 +124,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '당일 새벽 공수 생딸기',
     stockStatus: '보통',
     storageGuide: '구매 당일 섭취 권장 (시원한 상태에서 가장 맛있습니다)',
-    ingredients: ['국내산 설향 딸기', '일본 우지 말차 분말', '벨기에 화이트초콜릿', '국내산 찹쌀'],
+    ingredients: ['생딸기', '말차 분말', '화이트 초콜릿', '찹쌀'],
   },
   {
     id: 'fruit-matcha-marron',
@@ -143,7 +143,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '엄선된 국산 통 보늬밤 조림',
     stockStatus: '보통',
     storageGuide: '냉장 보관 24시간 이내 권장',
-    ingredients: ['국산 통 보늬밤(조린 밤)', '일본 우지 말차', '벨기에 화이트초콜릿', '국내산 찹쌀'],
+    ingredients: ['통 보늬밤(조린 밤)', '말차 분말', '화이트 초콜릿', '찹쌀'],
   },
   {
     id: 'fruit-dark-banana',
@@ -161,7 +161,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '골든 스위트 완숙 바나나',
     stockStatus: '여유',
     storageGuide: '구매 당일 섭취 권장',
-    ingredients: ['골든 스위트 완숙 바나나', '벨기에 68% 다크초콜릿', '국내산 찹쌀', '천연 버터'],
+    ingredients: ['바나나', '다크 초콜릿', '찹쌀', '버터'],
   },
   {
     id: 'fruit-white-tangerine',
@@ -179,7 +179,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '제주 고당도 감귤 선별',
     stockStatus: '보통',
     storageGuide: '구매 당일 섭취 권장',
-    ingredients: ['제주 고당도 감귤', '벨기에산 화이트초콜릿', '마다가스카르 바닐라', '국내산 찹쌀'],
+    ingredients: ['감귤', '화이트 초콜릿', '바닐라', '찹쌀'],
   },
   {
     id: 'fruit-dubai-dark-strawberry',
@@ -199,7 +199,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '당일 새벽 공수 생딸기 & 즉석 토스팅 카다이프',
     stockStatus: '품절임박',
     storageGuide: '바삭한 카다이프 식감을 위해 구매 당일 즉시 섭취 권장',
-    ingredients: ['국내산 설향 생딸기', '구운 카다이프 & 피스타치오', '벨기에 다크초콜릿', '국내산 찹쌀'],
+    ingredients: ['생딸기', '카다이프 & 피스타치오', '다크 초콜릿', '찹쌀'],
   },
   {
     id: 'fruit-cracking-matcha',
@@ -218,7 +218,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '직수입 우지 말차 & 수제 템퍼링 초콜릿',
     stockStatus: '보통',
     storageGuide: '크래킹 쉘 유지를 위해 시원한 냉장 보관 후 24시간 이내 섭취 권장',
-    ingredients: ['일본 최고급 우지 말차', '크래킹 다크초콜릿 쉘', '생크림 가나슈', '국내산 찹쌀'],
+    ingredients: ['말차', '다크 초콜릿 쉘', '생크림 가나슈', '찹쌀'],
   },
   {
     id: 'fruit-white-strawberry',
@@ -237,7 +237,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '당일 새벽 공수한 산지 직송 생딸기',
     stockStatus: '보통',
     storageGuide: '구매 당일 즉시 섭취 권장 (냉장 보관 시 24시간 이내)',
-    ingredients: ['국내산 설향 생딸기', '벨기에 화이트초콜릿', '마다가스카르 바닐라', '국내산 찹쌀'],
+    ingredients: ['생딸기', '화이트 초콜릿', '바닐라', '찹쌀'],
   },
 
   // 🏷️ 프랄린 모찌 (각 7,500원) - 말차 아몬드 프랄린 사진은 딸기 빼고 고소한 아몬드 프랄린 전용 사진 적용!
@@ -258,7 +258,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '로스팅 직후 수제 배합',
     stockStatus: '여유',
     storageGuide: '서늘한 실온 또는 냉장 보관 2일 (섭취 전 10분 실온 해동)',
-    ingredients: ['로스팅 통아몬드 프랄린', '벨기에 70% 다크초콜릿', '국내산 찹쌀', '천연 카라멜'],
+    ingredients: ['아몬드 프랄린', '다크 초콜릿', '찹쌀', '카라멜'],
   },
   {
     id: 'praline-white-almond',
@@ -276,7 +276,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '프리미엄 로스팅 견과 사용',
     stockStatus: '여유',
     storageGuide: '냉장 보관 시 2일 이내',
-    ingredients: ['구운 아몬드 프랄린', '벨기에 화이트초콜릿', '마다가스카르 바닐라빈', '국내산 찹쌀'],
+    ingredients: ['아몬드 프랄린', '화이트 초콜릿', '바닐라빈', '찹쌀'],
   },
   {
     id: 'praline-matcha-almond',
@@ -294,7 +294,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '직수입 최고급 말차 & 로스팅 아몬드',
     stockStatus: '여유',
     storageGuide: '냉장 보관 2일 이내',
-    ingredients: ['일본 우지 말차 분말', '카라멜라이징 구운 아몬드', '벨기에 화이트초콜릿', '국내산 찹쌀'],
+    ingredients: ['말차 분말', '아몬드 프랄린', '화이트 초콜릿', '찹쌀'],
   },
 
   // 🍦 젤라또 모찌 라인 (각 9,000원) - 4종 신규 라인업 (다크 딸기, 다크 바나나, 화이트 딸기, 화이트 바나나)
@@ -315,7 +315,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '급냉 보관 & 새벽 공수 생딸기',
     stockStatus: '품절임박',
     storageGuide: '구매 즉시 섭취 권장 (또는 냉동 보관 후 실온 3분 뒤 섭취)',
-    ingredients: ['고디바 다크초콜릿 젤라또', '국내산 설향 생딸기', '1A등급 생원유', '극세 찹쌀피'],
+    ingredients: ['다크 초콜릿 젤라또', '생딸기', '우유', '찹쌀'],
   },
   {
     id: 'gelato-dark-banana',
@@ -334,7 +334,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '완숙 골든 바나나',
     stockStatus: '보통',
     storageGuide: '구매 즉시 섭취 권장 (냉동 전용 보관)',
-    ingredients: ['고디바 다크초콜릿 젤라또', '완숙 골든 바나나', '카카오 닙스', '극세 찹쌀피'],
+    ingredients: ['다크 초콜릿 젤라또', '바나나', '카카오 닙스', '찹쌀'],
   },
   {
     id: 'gelato-white-strawberry',
@@ -352,7 +352,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '신선한 1A등급 원유 & 생딸기',
     stockStatus: '보통',
     storageGuide: '구매 즉시 섭취 권장 (냉동 전용 보관)',
-    ingredients: ['화이트초콜릿 바닐라 젤라또', '국내산 설향 생딸기', '1A등급 원유', '극세 찹쌀피'],
+    ingredients: ['화이트 초콜릿 젤라또', '생딸기', '우유', '찹쌀'],
   },
   {
     id: 'gelato-white-banana',
@@ -370,7 +370,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '신선한 바나나 & 유제품',
     stockStatus: '여유',
     storageGuide: '구매 즉시 섭취 권장 (냉동 보관 필수)',
-    ingredients: ['화이트초콜릿 젤라또', '완숙 골든 바나나', '마다가스카르 바닐라빈', '극세 찹쌀피'],
+    ingredients: ['화이트 초콜릿 젤라또', '바나나', '바닐라빈', '찹쌀'],
   },
 
   // 🍨 클래식 젤라또 (각 8,500원) - 고디바의 시그니처 와플콘과의 조화
@@ -393,7 +393,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '매장 내 적정 온도 상시 보관',
     stockStatus: '여유',
     storageGuide: '구매 즉시 섭취 권장 (시원하고 바삭한 와플콘 상태로 즐겨주세요)',
-    ingredients: ['벨기에 다크 초콜릿 젤라또', '고디바 시그니처 와플콘', '크런치 초콜릿 토핑'],
+    ingredients: ['다크 초콜릿 젤라또', '와플콘', '초콜릿 토핑'],
   },
   {
     id: 'classic-gelato-white',
@@ -412,7 +412,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '매장 내 적정 온도 상시 보관',
     stockStatus: '여유',
     storageGuide: '구매 즉시 섭취 권장 (바삭한 시그니처 와플콘과 함께 즐겨주세요)',
-    ingredients: ['벨기에 화이트 초콜릿 젤라또', '고디바 시그니처 와플콘', '다크 초콜릿 림 코팅'],
+    ingredients: ['화이트 초콜릿 젤라또', '와플콘', '초콜릿 코팅'],
   },
 
   // 🧇 FRESH WAFFLE GELATO & FRUIT (각 11,000원)
@@ -434,7 +434,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '매장 직접 구운 와플 & 당일 생딸기',
     stockStatus: '보통',
     storageGuide: '와플(초코 / 플레인) 선택 가능 · 수령 즉시 드시면 가장 바삭합니다',
-    ingredients: ['진한 초콜릿 젤라또', '신선한 생딸기', '갓 구운 와플컵 (초코/플레인)', '초콜릿 소스'],
+    ingredients: ['초콜릿 젤라또', '생딸기', '와플컵 (초코/플레인)', '초콜릿 소스'],
   },
   {
     id: 'waffle-fruit-banana',
@@ -453,7 +453,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '매장 직접 구운 와플 & 완숙 바나나',
     stockStatus: '여유',
     storageGuide: '와플(초코 / 플레인) 선택 가능 · 수령 즉시 섭취 권장',
-    ingredients: ['진한 초콜릿 젤라또', '달콤한 생바나나', '갓 구운 와플컵 (초코/플레인)', '초콜릿 드리즐'],
+    ingredients: ['초콜릿 젤라또', '바나나', '와플컵 (초코/플레인)', '초콜릿 소스'],
   },
   {
     id: 'waffle-fruit-mango',
@@ -472,7 +472,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '매장 직접 구운 와플 & 신선 망고',
     stockStatus: '보통',
     storageGuide: '와플(초코 / 플레인) 선택 가능 · 수령 즉시 섭취 권장',
-    ingredients: ['진한 초콜릿 젤라또', '신선한 생망고', '갓 구운 와플컵 (초코/플레인)', '초콜릿 컬'],
+    ingredients: ['초콜릿 젤라또', '망고', '와플컵 (초코/플레인)', '초콜릿 토핑'],
   },
   {
     id: 'waffle-fruit-brownie',
@@ -492,7 +492,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '매장 직접 구운 와플 & 수제 브라우니',
     stockStatus: '보통',
     storageGuide: '와플(초코 / 플레인) 선택 가능 · 수령 즉시 섭취 권장',
-    ingredients: ['진한 초콜릿 젤라또', '수제 초콜릿 브라우니', '갓 구운 와플컵 (초코/플레인)', '가나슈 소스'],
+    ingredients: ['초콜릿 젤라또', '초콜릿 브라우니', '와플컵 (초코/플레인)', '가나슈 소스'],
   },
 
   // 🍦 FRESH WAFFLE GELATO 프레시 와플 젤라또 (각 9,800원)
@@ -514,7 +514,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '매장 즉석 베이킹 초코 와플콘',
     stockStatus: '여유',
     storageGuide: '갓 구운 와플콘의 바삭함을 위해 구매 즉시 섭취를 권장합니다',
-    ingredients: ['갓 구운 초코 와플콘', '고디바 프리미엄 젤라또', '고디바 시그니처 초콜릿'],
+    ingredients: ['초코 와플콘', '젤라또', '초콜릿'],
   },
   {
     id: 'waffle-gelato-plain-cone',
@@ -533,7 +533,7 @@ export const MOCHI_ITEMS: MochiItem[] = [
     freshness: '매장 즉석 베이킹 플레인 와플콘',
     stockStatus: '여유',
     storageGuide: '갓 구운 와플콘의 바삭함을 위해 구매 즉시 섭취를 권장합니다',
-    ingredients: ['갓 구운 플레인 버터 와플콘', '고디바 프리미엄 젤라또', '코코아 파우더'],
+    ingredients: ['플레인 와플콘', '젤라또', '코코아 파우더'],
   },
 ];
 

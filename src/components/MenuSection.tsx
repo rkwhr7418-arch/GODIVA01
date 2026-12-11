@@ -546,58 +546,58 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
 
         {/* Detailed Modal View */}
         {detailModalItem && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
-            <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#D4AF37]/50 max-h-[90vh] flex flex-col">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
+            <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-[#D4AF37]/60 max-h-[92vh] flex flex-col">
 
-              <div className="relative aspect-video bg-stone-900">
-                <img
-                  src={detailModalItem.image}
-                  alt={detailModalItem.name}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
-                />
-                <button
-                  onClick={() => setDetailModalItem(null)}
-                  className="absolute top-3 right-3 bg-black/60 hover:bg-black/90 text-white rounded-full w-8 h-8 flex items-center justify-center transition-colors cursor-pointer shadow"
-                >
-                  ✕
-                </button>
-                <div className="absolute bottom-3 left-4 bg-[#24140C]/90 text-[#F3E5AB] border border-[#D4AF37]/40 px-3 py-1 rounded-full text-xs font-semibold">
-                  {detailModalItem.categoryLabel}
+              {/* Compact Top Header with Smaller Thumbnail Image */}
+              <div className="p-4 sm:p-5 bg-[#24140C] text-[#FDFBF7] flex items-center gap-3.5 sm:gap-4 shrink-0 border-b border-[#D4AF37]/40 relative">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-[#D4AF37]/60 bg-stone-900 shrink-0 shadow-md">
+                  <img
+                    src={detailModalItem.image}
+                    alt={detailModalItem.name}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-              </div>
-
-              <div className="p-6 overflow-y-auto space-y-4">
-                <div className="flex items-start justify-between">
-                  <div>
+                <div className="min-w-0 flex-1 pr-7">
+                  <div className="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span className="bg-[#D4AF37]/20 text-[#F3E5AB] border border-[#D4AF37]/40 px-2 py-0.5 rounded-full text-[11px] font-semibold">
+                      {detailModalItem.categoryLabel}
+                    </span>
                     {detailModalItem.isNew && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-extrabold tracking-wider uppercase text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full mb-1.5">
+                      <span className="inline-flex items-center text-[10px] font-extrabold tracking-wider uppercase text-white bg-rose-600 px-2 py-0.5 rounded-full">
                         NEW 신메뉴
                       </span>
                     )}
-                    <h3 className="font-serif-luxury text-2xl font-bold text-[#24140C]">
-                      {detailModalItem.name}
-                    </h3>
-                    <p className="text-xs text-stone-400 mt-0.5">{detailModalItem.nameEn}</p>
                   </div>
-                  <div className="text-right tabular-nums">
-                    <span className="text-2xl font-extrabold text-[#24140C]">
-                      {detailModalItem.price.toLocaleString()}
-                    </span>
-                    <span className="text-sm text-stone-500 font-medium">원</span>
-                  </div>
+                  <h3 className="font-serif-luxury text-lg sm:text-xl font-bold text-white leading-snug">
+                    {detailModalItem.name}
+                  </h3>
+                  <p className="text-xs text-stone-300 mt-0.5 truncate">{detailModalItem.nameEn}</p>
+                  <p className="text-base sm:text-lg font-extrabold text-[#F3E5AB] mt-1 tabular-nums">
+                    {detailModalItem.price.toLocaleString()}원
+                  </p>
                 </div>
+                <button
+                  onClick={() => setDetailModalItem(null)}
+                  aria-label="상세창 닫기"
+                  className="absolute top-3.5 right-3.5 bg-white/10 hover:bg-white/25 text-white rounded-full w-8 h-8 flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  ✕
+                </button>
+              </div>
 
+              <div className="p-5 sm:p-6 overflow-y-auto space-y-4 text-stone-900">
                 {/* Description */}
-                <div className="text-sm text-stone-700 leading-relaxed bg-stone-50 p-3.5 rounded-xl border border-stone-100">
-                  <span className="font-semibold text-stone-900 block mb-1">메뉴 설명:</span>
+                <div className="text-sm sm:text-[15px] text-stone-800 leading-relaxed bg-[#FAF7F2] p-4 rounded-2xl border border-[#EAE3D2]">
+                  <span className="font-bold text-[#24140C] block mb-1.5 text-xs sm:text-sm">메뉴 설명</span>
                   {detailModalItem.description}
                 </div>
 
                 {/* Waffle Option Notice & Selector inside Modal for FRESH WAFFLE GELATO&FRUIT */}
                 {detailModalItem.category === 'fresh-waffle-fruit' && (
-                  <div className="bg-amber-50 border border-amber-300 rounded-xl p-3 space-y-2 text-xs text-amber-950">
-                    <div className="flex items-center gap-2 font-semibold">
+                  <div className="bg-amber-50 border border-amber-300 rounded-2xl p-3.5 space-y-2 text-xs sm:text-sm text-amber-950">
+                    <div className="flex items-center gap-2 font-bold">
                       <Megaphone className="w-4 h-4 text-[#8B6E14] shrink-0" />
                       <span>공지사항: 와플 / 초코, 플레인 선택 가능</span>
                     </div>
@@ -607,10 +607,10 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                           key={opt}
                           type="button"
                           onClick={() => setWaffleChoice(detailModalItem.id, opt)}
-                          className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                          className={`flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                             getWaffleChoice(detailModalItem.id) === opt
                               ? 'bg-[#24140C] text-[#F3E5AB]'
-                              : 'bg-white text-stone-700 border border-stone-200'
+                              : 'bg-white text-stone-800 border border-stone-300'
                           }`}
                         >
                           {opt}
@@ -620,49 +620,51 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                   </div>
                 )}
 
+                {/* Storage & Intake Guide (Highlighted for clear readability) */}
+                <div className="bg-amber-50 border-2 border-amber-300 p-4 rounded-2xl space-y-1.5">
+                  <div className="font-bold text-[#24140C] flex items-center gap-1.5 text-sm">
+                    <Sparkles className="w-4 h-4 text-[#B89326] shrink-0" />
+                    <span>권장 섭취 및 보관 방법</span>
+                  </div>
+                  <p className="text-sm sm:text-[15px] font-medium text-stone-900 leading-relaxed">
+                    {detailModalItem.storageGuide}
+                  </p>
+                </div>
+
                 {/* Key Ingredients */}
-                <div className="space-y-1.5">
-                  <span className="font-semibold text-xs text-[#8B6E14] uppercase tracking-wider block">
-                    주요 재료:
+                <div className="space-y-2">
+                  <span className="font-bold text-xs sm:text-sm text-[#8B6E14] block">
+                    주요 재료
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {detailModalItem.ingredients.map((ing, idx) => (
-                      <span key={idx} className="bg-amber-50 text-amber-950 border border-amber-200 text-xs px-2.5 py-1 rounded-lg font-medium">
+                      <span key={idx} className="bg-amber-50/90 text-stone-900 border border-amber-200 text-xs sm:text-sm px-3 py-1 rounded-lg font-medium">
                         ✓ {ing}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                {/* Tasting & Storage */}
-                <div className="space-y-2 text-xs sm:text-sm pt-2 border-t border-stone-200">
-                  <div className="flex items-start gap-2">
-                    <span className="text-stone-500 font-semibold w-20 shrink-0">테이스팅 노트:</span>
-                    <span className="text-stone-800">{detailModalItem.tasteNote}</span>
+                {/* Tasting & Freshness */}
+                <div className="space-y-2.5 text-sm pt-3 border-t border-stone-200">
+                  <div className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-3">
+                    <span className="text-stone-700 font-bold w-28 shrink-0">테이스팅 노트</span>
+                    <span className="text-stone-900 leading-relaxed">{detailModalItem.tasteNote}</span>
                   </div>
                   {detailModalItem.cocoaContent && (
-                    <div className="flex items-center gap-2">
-                      <span className="text-stone-500 font-semibold w-20 shrink-0">초콜릿 성분:</span>
-                      <span className="text-stone-800">{detailModalItem.cocoaContent}</span>
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                      <span className="text-stone-700 font-bold w-28 shrink-0">초콜릿 성분</span>
+                      <span className="text-stone-900">{detailModalItem.cocoaContent}</span>
                     </div>
                   )}
-                  <div className="flex items-center gap-2">
-                    <span className="text-stone-500 font-semibold w-20 shrink-0">신선도 관리:</span>
-                    <span className="text-stone-800">{detailModalItem.freshness}</span>
-                  </div>
-                  <div className="bg-amber-50/80 border border-amber-200 p-3 rounded-xl mt-2">
-                    <div className="font-semibold text-amber-950 mb-0.5 flex items-center gap-1.5 text-xs">
-                      <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
-                      권장 섭취 및 보관 방법
-                    </div>
-                    <p className="text-xs text-amber-900 leading-relaxed">
-                      {detailModalItem.storageGuide}
-                    </p>
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+                    <span className="text-stone-700 font-bold w-28 shrink-0">신선도 관리</span>
+                    <span className="text-stone-900">{detailModalItem.freshness}</span>
                   </div>
                 </div>
 
                 {/* Action Buttons */}
-                <div className="pt-4 flex flex-col sm:flex-row gap-2.5">
+                <div className="pt-3 flex flex-col sm:flex-row gap-2.5">
                   {detailModalItem.isMochiBoxEligible !== false && (
                     <button
                       onClick={() => {
@@ -692,7 +694,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                   </button>
                   <button
                     onClick={() => setDetailModalItem(null)}
-                    className="px-5 py-3 border border-stone-300 text-stone-600 hover:bg-stone-100 rounded-full text-sm font-semibold transition-colors cursor-pointer"
+                    className="px-5 py-3 border border-stone-300 text-stone-800 hover:bg-stone-100 rounded-full text-sm font-semibold transition-colors cursor-pointer"
                   >
                     닫기
                   </button>

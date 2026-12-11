@@ -1,10 +1,73 @@
-import React, { useState } from 'react';
-import { ALTERNATIVE_PLACES, AlternativePlace } from '@/src/data/alternativeData';
-import { Compass, Sparkles, MapPin, ExternalLink, CheckCircle2, Footprints, Globe } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { ALTERNATIVE_PLACES, BRAND_BRANCHES } from '@/src/data/alternativeData';
+import { Compass, Sparkles, MapPin, ExternalLink, CheckCircle2, Footprints, Globe, Search, Store, AlertCircle } from 'lucide-react';
+
+const BRAND_SEARCH_OPTIONS = [
+  { id: 'all', label: '전체 매장 비교 (4곳)', query: '' },
+  { id: 'godiva-bakery', label: '고디바 베이커리', query: '고디바 베이커리' },
+  { id: 'songridan-fruit-mochi', label: '하우모찌', query: '하우모찌' },
+  { id: 'venchi-lotte', label: '벤슨 아이스크림', query: '벤슨 아이스크림' },
+  { id: 'knotted-world', label: '노티드', query: '노티드' },
+];
+
+const QUICK_REGIONS = ['전국 전체', '강남·서초', '여의도·영등포', '광화문·종로', '판교·분당', '부산', '대구', '대전', '제주'];
 
 export const AlternativeGuideSection: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [showBensonPriceModal, setShowBensonPriceModal] = useState<boolean>(false);
+  const [selectedBrandId, setSelectedBrandId] = useState<string>('all');
+  const [regionOrKeyword, setRegionOrKeyword] = useState<string>('');
+  const searchSectionRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const naverSearchLinkRef = useRef<HTMLAnchorElement>(null);
+
+  const selectedBrand = BRAND_SEARCH_OPTIONS.find(b => b.id === selectedBrandId) || BRAND_SEARCH_OPTIONS[0];
+  const trimmedRegion = regionOrKeyword.trim();
+  const normalizedTokens = trimmedRegion.toLowerCase().split(/\s+/).filter(Boolean);
+
+  const matchedBranches = BRAND_BRANCHES.filter((branch) => {
+    if (selectedBrandId !== 'all' && branch.brandId !== selectedBrandId) {
+      return false;
+    }
+    if (normalizedTokens.length === 0) {
+      return true;
+    }
+    const searchableText = `${branch.brandName} ${branch.branchName} ${branch.regionTag} ${branch.address} ${branch.searchKeywords}`.toLowerCase();
+    return normalizedTokens.every((token) => searchableText.includes(token));
+  });
+
+  const combinedSearchQuery =
+    selectedBrand.id === 'all'
+      ? trimmedRegion || '고디바 베이커리'
+      : trimmedRegion
+        ? `${trimmedRegion} ${selectedBrand.query}`
+        : selectedBrand.query;
+  const hasValidQuery = combinedSearchQuery.trim().length > 0;
+
+  const handleSelectBrandFromCard = (brandId: string) => {
+    setSelectedBrandId(brandId);
+    searchSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => {
+      searchInputRef.current?.focus();
+    }, 350);
+  };
+
+  const handleQuickRegionClick = (region: string) => {
+    if (region === '전국 전체') {
+      setRegionOrKeyword('');
+      return;
+    }
+    setRegionOrKeyword(region.split('·')[0]);
+  };
+
+  const handleSearchFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (hasValidQuery && matchedBranches.length === 0) {
+      naverSearchLinkRef.current?.click();
+    } else if (!hasValidQuery) {
+      searchInputRef.current?.focus();
+    }
+  };
 
   const filteredPlaces = selectedCategory === 'all'
     ? ALTERNATIVE_PLACES
@@ -88,6 +151,267 @@ export const AlternativeGuideSection: React.FC = () => {
           >
             <span>☕ 석촌호수 뷰 &amp; 여유 좌석</span>
           </button>
+        </div>
+
+        {/* Regional & Branch Instant Checker + Map Search Bar */}
+        <div
+          ref={searchSectionRef}
+          className="mt-8 bg-white rounded-3xl border-2 border-[#D4AF37]/50 p-5 sm:p-7 shadow-md space-y-4"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8B6E14]">
+                <Search className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <span>다른 지역 지점 보유 여부 즉시 확인 &amp; 지도 검색</span>
+              </div>
+              <h3 className="font-serif-luxury text-lg sm:text-xl font-bold text-[#24140C]">
+                내 주변·다른 지역에 지점이 있는지 바로 확인해 보세요
+              </h3>
+            </div>
+            <span className="text-[11px] text-stone-600 bg-stone-100 px-3 py-1 rounded-full self-start sm:self-center font-medium">
+              지역명을 입력하면 지점 유무와 주소가 바로 표시됩니다
+            </span>
+          </div>
+
+          {/* Brand Quick Select */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold text-stone-600 mr-1">매장 선택:</span>
+            {BRAND_SEARCH_OPTIONS.map((brand) => {
+              const isActive = selectedBrandId === brand.id;
+              return (
+                <button
+                  key={brand.id}
+                  type="button"
+                  onClick={() => setSelectedBrandId(brand.id)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                    isActive
+                      ? 'bg-[#24140C] text-[#F3E5AB] border-[#D4AF37] shadow-xs'
+                      : 'bg-[#FAF7F2] text-stone-700 border-stone-200 hover:border-[#D4AF37]/60'
+                  }`}
+                >
+                  {brand.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Search Input + Map Launch Buttons */}
+          <form onSubmit={handleSearchFormSubmit} className="flex flex-col lg:flex-row gap-3">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={regionOrKeyword}
+                onChange={(e) => setRegionOrKeyword(e.target.value)}
+                placeholder={
+                  selectedBrand.id === 'all'
+                    ? '지역명이나 지점명을 입력하세요 (예: 강남, 여의도, 판교, 부산, 대구)'
+                    : `지역명을 입력하세요 (예: 강남, 여의도, 판교, 부산 · 비워두면 '${selectedBrand.query}' 전체 지점 확인)`
+                }
+                aria-label="다른 지역 지점 검색어 입력"
+                className="w-full pl-10 pr-20 py-3 rounded-xl border border-stone-300 bg-[#FDFBF7] text-sm text-[#24140C] placeholder:text-stone-400 focus:outline-none focus:border-[#D4AF37] focus:ring-2 focus:ring-[#D4AF37]/20"
+              />
+              {regionOrKeyword && (
+                <button
+                  type="button"
+                  onClick={() => setRegionOrKeyword('')}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-stone-500 hover:text-stone-800 px-2 py-1 rounded-md hover:bg-stone-200/60 cursor-pointer"
+                >
+                  초기화
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 shrink-0">
+              <a
+                ref={naverSearchLinkRef}
+                href={
+                  hasValidQuery
+                    ? `https://map.naver.com/p/search/${encodeURIComponent(combinedSearchQuery)}`
+                    : undefined
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-disabled={!hasValidQuery}
+                className={`px-3.5 py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${
+                  hasValidQuery
+                    ? 'bg-[#03C75A] text-white hover:brightness-105 shadow-xs'
+                    : 'bg-stone-200 text-stone-400 pointer-events-none'
+                }`}
+              >
+                <span>네이버 지도</span>
+                <ExternalLink className="w-3 h-3 shrink-0" />
+              </a>
+
+              <a
+                href={
+                  hasValidQuery
+                    ? `https://map.kakao.com/?q=${encodeURIComponent(combinedSearchQuery)}`
+                    : undefined
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-disabled={!hasValidQuery}
+                className={`px-3.5 py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${
+                  hasValidQuery
+                    ? 'bg-[#FEE500] text-[#191919] hover:brightness-105 shadow-xs'
+                    : 'bg-stone-200 text-stone-400 pointer-events-none'
+                }`}
+              >
+                <span>카카오맵</span>
+                <ExternalLink className="w-3 h-3 shrink-0" />
+              </a>
+
+              <a
+                href={
+                  hasValidQuery
+                    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(combinedSearchQuery)}`
+                    : undefined
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-disabled={!hasValidQuery}
+                className={`px-3.5 py-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all whitespace-nowrap border ${
+                  hasValidQuery
+                    ? 'bg-white text-[#24140C] border-stone-300 hover:bg-stone-50 shadow-xs'
+                    : 'bg-stone-100 text-stone-400 border-stone-200 pointer-events-none'
+                }`}
+              >
+                <span>구글 지도</span>
+                <ExternalLink className="w-3 h-3 shrink-0" />
+              </a>
+            </div>
+          </form>
+
+          {/* Quick Region Chips */}
+          <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-stone-100">
+            <span className="text-[11px] font-semibold text-stone-500 mr-1">인기 지역 바로 확인:</span>
+            {QUICK_REGIONS.map((region) => {
+              const targetKeyword = region === '전국 전체' ? '' : region.split('·')[0];
+              const isRegionSelected = trimmedRegion === targetKeyword;
+              return (
+                <button
+                  key={region}
+                  type="button"
+                  onClick={() => handleQuickRegionClick(region)}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer ${
+                    isRegionSelected
+                      ? 'bg-[#24140C] text-[#F3E5AB]'
+                      : 'bg-stone-100 hover:bg-amber-100 text-stone-700 hover:text-amber-950'
+                  }`}
+                >
+                  {region}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Instant In-Page Branch Availability Result Panel */}
+          <div className="bg-[#FAF7F2] rounded-2xl border border-[#EAE3D2] p-4 space-y-3">
+            {matchedBranches.length > 0 ? (
+              <>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-800">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>
+                      {trimmedRegion
+                        ? `'${trimmedRegion}' 검색 결과 · ${matchedBranches.length}개 지점이 확인되었습니다`
+                        : `${selectedBrand.label} · 총 ${matchedBranches.length}개 지점 운영 중`}
+                    </span>
+                  </div>
+                  {selectedBrandId === 'songridan-fruit-mochi' && (
+                    <span className="text-[11px] font-semibold text-rose-800 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full self-start sm:self-auto">
+                      타 지역 지점 없음 (송파 본점 단독 운영)
+                    </span>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-64 overflow-y-auto pr-1">
+                  {matchedBranches.map((branch) => (
+                    <div
+                      key={branch.id}
+                      className="bg-white rounded-xl border border-stone-200 hover:border-[#D4AF37] p-3 flex flex-col justify-between gap-2 shadow-2xs transition-colors"
+                    >
+                      <div className="space-y-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#8B6E14] bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">
+                            <Store className="w-3 h-3 text-[#D4AF37]" />
+                            {branch.brandName}
+                          </span>
+                          <span className="text-[11px] font-semibold text-stone-500">
+                            {branch.regionTag}
+                          </span>
+                        </div>
+                        <h4 className="text-sm font-bold text-[#24140C]">
+                          {branch.branchName}
+                        </h4>
+                        <p className="text-xs text-stone-600 flex items-start gap-1">
+                          <MapPin className="w-3.5 h-3.5 text-[#D4AF37] shrink-0 mt-0.5" />
+                          <span>{branch.address}</span>
+                        </p>
+                      </div>
+
+                      <div className="flex items-center gap-1.5 pt-1 border-t border-stone-100">
+                        <a
+                          href={`https://map.naver.com/p/search/${encodeURIComponent(branch.mapQuery)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 bg-[#03C75A] text-white text-[11px] font-bold py-1.5 px-2.5 rounded-lg flex items-center justify-center gap-1 hover:brightness-105 transition-all"
+                        >
+                          <span>네이버 지도</span>
+                          <ExternalLink className="w-2.5 h-2.5" />
+                        </a>
+                        <a
+                          href={`https://map.kakao.com/?q=${encodeURIComponent(branch.mapQuery)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 bg-[#FEE500] text-[#191919] text-[11px] font-bold py-1.5 px-2.5 rounded-lg flex items-center justify-center gap-1 hover:brightness-105 transition-all"
+                        >
+                          <span>카카오맵</span>
+                          <ExternalLink className="w-2.5 h-2.5" />
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="bg-white rounded-xl border border-rose-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-start gap-2.5">
+                  <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <p className="text-sm font-bold text-[#24140C]">
+                      &lsquo;{trimmedRegion}&rsquo; 지역에는 {selectedBrandId === 'all' ? '등록된 대체 매장 지점이' : `${selectedBrand.label} 지점이`} 확인되지 않습니다.
+                    </p>
+                    <p className="text-xs text-stone-600">
+                      {selectedBrandId === 'songridan-fruit-mochi'
+                        ? '하우모찌는 현재 서울 송파구(송리단길) 단독 매장 1곳만 운영 중이며 타 지역 지점이 없습니다.'
+                        : '신규 오픈 지점 여부 확인을 원하시면 상단 지도 버튼으로 직접 검색하거나 전체 지점을 확인해 보세요.'}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setRegionOrKeyword('')}
+                    className="px-3 py-1.5 rounded-lg bg-[#24140C] text-[#F3E5AB] text-xs font-bold hover:bg-[#3a2012] cursor-pointer whitespace-nowrap"
+                  >
+                    전체 지점 보기
+                  </button>
+                  {selectedBrandId !== 'all' && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedBrandId('all')}
+                      className="px-3 py-1.5 rounded-lg border border-stone-300 bg-stone-50 text-stone-700 text-xs font-semibold hover:bg-stone-100 cursor-pointer whitespace-nowrap"
+                    >
+                      다른 브랜드 찾기
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Alternative Cards Grid */}
@@ -321,6 +645,15 @@ export const AlternativeGuideSection: React.FC = () => {
                   <span>카카오맵</span>
                   <ExternalLink className="w-3 h-3" />
                 </a>
+
+                <button
+                  type="button"
+                  onClick={() => handleSelectBrandFromCard(place.id)}
+                  className="w-full sm:w-auto bg-white border border-stone-300 text-stone-700 hover:border-[#D4AF37] hover:text-[#24140C] font-semibold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                >
+                  <Search className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <span>다른 지역 지점 검색</span>
+                </button>
               </div>
 
             </div>
